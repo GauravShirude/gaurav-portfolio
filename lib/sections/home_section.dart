@@ -264,7 +264,7 @@ class HomeSection extends StatelessWidget {
           ),
         ),
         const Text(
-          "My Name is",
+          "I am",
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
