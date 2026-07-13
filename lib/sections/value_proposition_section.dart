@@ -7,41 +7,48 @@ class ValuePropositionSection extends StatelessWidget {
   final GlobalKey sectionKey;
   const ValuePropositionSection({super.key, required this.sectionKey});
 
+  static const _locations = ['Mumbai', 'Ahmedabad', 'Bengaluru', 'Kolkata'];
+
   static const _items = [
     (
-      Icons.business_center_outlined,
-      'Business-First Approach',
-      'A business-first approach to Data & AI transformation, keeping outcomes ahead of technology for its own sake.'
+      Icons.groups_outlined,
+      'Multi-City Expert Team',
+      'A team of 10+ experienced professionals across Mumbai, Ahmedabad, Bengaluru and Kolkata, with expertise spanning Data, Analytics, AI, Data Engineering, Project Management and Front-end Development.',
     ),
     (
       Icons.handshake_outlined,
-      'Consulting & Commercial Acumen',
-      'Strong consulting and commercial acumen built across 15+ years of client-facing engagements.'
-    ),
-    (
-      Icons.show_chart,
-      'Strategic Account Growth',
-      'Proven ability to grow strategic client accounts through cross-selling, upselling and long-term planning.'
-    ),
-    (
-      Icons.flag_outlined,
-      'End-to-End Ownership',
-      'End-to-end ownership from sales through to successful delivery — a single point of accountability.'
-    ),
-    (
-      Icons.auto_awesome_outlined,
-      'Reusable AI Accelerators',
-      'A focus on creating reusable assets and AI accelerators that compound value across engagements.'
+      'Enterprise Client Relationships',
+      'Existing enterprise client relationships that support business growth, account expansion and long-term strategic partnerships.',
     ),
     (
       Icons.diversity_3_outlined,
-      'Collaborative Leadership',
-      'A collaborative leadership style with a strong emphasis on developing people and building future leaders.'
+      'Multidisciplinary Team Leadership',
+      'Proven experience building and leading multidisciplinary teams to deliver end-to-end Analytics, Data, AI and digital transformation programs.',
     ),
     (
-      Icons.lightbulb_outline,
-      'Technology to Business Value',
-      'The ability to translate emerging technologies into clear, measurable business value for clients.'
+      Icons.auto_awesome_outlined,
+      'Reusable Accelerators & AI Assets',
+      'Developing reusable accelerators, Proof of Concepts (POCs) and AI assets to improve delivery efficiency, innovation and scalability.',
+    ),
+    (
+      Icons.verified_outlined,
+      'Consistent Delivery Excellence',
+      'Delivering end-to-end projects with consistently high customer satisfaction and strong delivery performance over multiple years.',
+    ),
+    (
+      Icons.dashboard_customize_outlined,
+      'Concurrent Program Management',
+      'Managing multiple strategic projects simultaneously while ensuring quality, governance and timely execution.',
+    ),
+    (
+      Icons.call_split_outlined,
+      'Cross-Selling Growth',
+      'Driving cross-selling opportunities by leveraging existing client relationships to expand Data & Analytics services across multiple business units and service lines.',
+    ),
+    (
+      Icons.trending_up,
+      'Upselling & New Business',
+      'Driving upselling and new business opportunities by identifying emerging client needs, proposing value-added Data and Analytics solutions, and expanding strategic client accounts.',
     ),
   ];
 
@@ -61,26 +68,64 @@ class ValuePropositionSection extends StatelessWidget {
             eyebrow: 'Value Proposition',
             title: 'What I Bring',
           ),
-          const SizedBox(height: 36),
-          LayoutBuilder(builder: (context, constraints) {
-            final spacing = 20.0;
-            final cardWidth =
-                (constraints.maxWidth - spacing * (columns - 1)) / columns;
-            return Wrap(
-              spacing: spacing,
-              runSpacing: spacing,
-              children: _items
-                  .map((item) => SizedBox(
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Icon(
+                  Icons.location_on_outlined,
+                  color: AppColors.accent,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    const Text(
+                      'Team footprint:',
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    for (final city in _locations) TagChip(label: city),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final spacing = 20.0;
+              final cardWidth =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: _items
+                    .map(
+                      (item) => SizedBox(
                         width: cardWidth,
+                        height: 240,
                         child: _ValueCard(
                           icon: item.$1,
                           title: item.$2,
                           description: item.$3,
                         ),
-                      ))
-                  .toList(),
-            );
-          }),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
+          ),
         ],
       ),
     );
