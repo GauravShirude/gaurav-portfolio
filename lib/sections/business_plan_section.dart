@@ -7,15 +7,6 @@ class BusinessPlanSection extends StatelessWidget {
   final GlobalKey sectionKey;
   const BusinessPlanSection({super.key, required this.sectionKey});
 
-  static const _twelveMonth = [
-    'Expand existing accounts through cross-selling and AI-led offerings.',
-    'Win new enterprise clients.',
-    'Build a repeatable AI and Data consulting capability with reusable assets.',
-    'Improve delivery margins through standardization and automation.',
-    'Strengthen client satisfaction and long-term executive relationships.',
-    'Mentor and develop future consulting leaders within the practice.',
-  ];
-
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
@@ -30,15 +21,75 @@ class BusinessPlanSection extends StatelessWidget {
             eyebrow: 'Business Plan',
             title: 'Roadmap to Impact',
           ),
-          const SizedBox(height: 40),
-          _Timeline(isMobile: isMobile),
           const SizedBox(height: 48),
-          InfoCard(
-            title: '12-Month Success Metrics',
-            icon: Icons.emoji_events_outlined,
-            points: _twelveMonth,
-            width: isMobile ? null : Responsive.maxContentWidth(context) * 0.72,
+          _Timeline(isMobile: isMobile),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small labeled list ("KEY OBJECTIVES" / "EXPECTED OUTCOMES") with no card
+/// background — just a small heading (icon + label) followed by bullets, so
+/// the roadmap reads as a continuous timeline rather than stacked cards.
+class _LabeledList extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final List<String> points;
+
+  const _LabeledList({
+    required this.label,
+    required this.icon,
+    required this.points,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.surface.withOpacity(.95),
+            AppColors.surface.withOpacity(.82),
+          ],
+        ),
+        border: Border.all(
+          color: AppColors.accent.withOpacity(.18),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.12),
+            blurRadius: 30,
+            offset: const Offset(0, 8),
           ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 15, color: AppColors.accent),
+              const SizedBox(width: 7),
+              Text(
+                label.toUpperCase(),
+                style: const TextStyle(
+                  color: AppColors.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 11.5,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ...points.map((p) => BulletLine(text: p)),
         ],
       ),
     );
@@ -51,30 +102,61 @@ class _Timeline extends StatelessWidget {
 
   static const _milestones = [
     (
-      '3 Months',
-      'Foundation & Listening',
+      'First 3 Months',
+      'Foundation & Assessment',
       [
-        'Deep-dive into existing accounts, teams and delivery pipelines.',
-        'Build relationships with key CXO stakeholders and internal leadership.',
-        'Identify quick-win cross-sell and upsell opportunities.',
+        'Understand the West Zone business, client portfolio, ongoing engagements, and team capabilities.',
+        'Meet key clients and strengthen executive relationships.',
+        'Connect with internal leadership and build relationships with internal teams.',
+        'Assess delivery maturity, governance, utilization, and capability gaps.',
+        'Identify high-potential growth accounts and immediate opportunities.',
+        'Identify quick-win AI accelerators and reusable assets.',
+      ],
+      [
+        'Clear regional strategy and operating model.',
+        'Strong stakeholder relationships in West Zone existing accounts.',
+        'Growth pipeline identified.',
+        'Initial AI accelerator roadmap created.',
       ],
     ),
     (
-      '6 Months',
-      'Momentum & Capability Building',
+      'First 6 Months',
+      'Execution & Growth',
       [
-        'Launch first reusable AI accelerators / assets into active engagements.',
-        'Convert early pipeline into signed enterprise opportunities.',
-        'Stand up standardized delivery governance across accounts.',
+        'Drive strategic transformation programs for key clients.',
+        'Expand existing client relationships and develop new opportunities.',
+        'Build and strengthen the West Zone team through mentoring, capability development and hiring.',
+        'Develop the Accelerated Delivery Framework / Tool to standardize implementations.',
+        'Increase collaboration across service lines to drive integrated solutions and cross-selling.',
+        'Understand existing accelerators and knowledge repository.',
+      ],
+      [
+        'Increased revenue pipeline and client wins.',
+        'Improved delivery consistency and governance.',
+        'Stronger cross-functional collaboration.',
+        'Reusable assets contributing to delivery efficiency.',
+        'Enhanced team capability.',
       ],
     ),
     (
-      '12 Months',
-      'Scaled Growth & Practice Impact',
+      'First 12 Months',
+      'Scale & Leadership',
       [
-        'Demonstrable account growth and new enterprise client wins.',
-        'A repeatable, asset-led consulting capability in place.',
-        'Improved delivery margins and a strengthened leadership bench.',
+        'Leverage existing external connects to secure new opportunities.',
+        'Scale strategic accounts and expand into new industries.',
+        'Institutionalize the Accelerated Delivery Framework across engagements.',
+        'Develop industry-specific AI/GenAI solutions and demonstration platforms.',
+        'Build a mature portfolio of reusable accelerators and MVPs.',
+        'Achieve operational excellence through governance, quality metrics, and continuous improvement in West Zone.',
+        'Strengthen regional brand through thought leadership, client success stories, and internal collaboration.',
+      ],
+      [
+        'Successfully onboard existing clients post cooling-off period and strengthen strategic client relationships.',
+        'Demonstrate strong revenue growth and build a robust revenue pipeline for the West Zone.',
+        'Highly scalable delivery model.',
+        'Strong innovation pipeline and AI assets.',
+        'High-performing team for West Zone.',
+        'Sustainable growth and improved profitability.',
       ],
     ),
   ];
@@ -87,7 +169,7 @@ class _Timeline extends StatelessWidget {
             .asMap()
             .entries
             .map(
-              (e) => _MilestoneCardMobile(
+              (e) => _MilestoneMobile(
                 index: e.key,
                 data: e.value,
                 isLast: e.key == _milestones.length - 1,
@@ -104,7 +186,7 @@ class _Timeline extends StatelessWidget {
           .entries
           .map(
             (e) => Expanded(
-              child: _MilestoneCardDesktop(
+              child: _MilestoneDesktop(
                 index: e.key,
                 data: e.value,
                 isLast: e.key == _milestones.length - 1,
@@ -116,11 +198,11 @@ class _Timeline extends StatelessWidget {
   }
 }
 
-class _MilestoneCardDesktop extends StatelessWidget {
+class _MilestoneDesktop extends StatelessWidget {
   final int index;
-  final (String, String, List<String>) data;
+  final (String, String, List<String>, List<String>) data;
   final bool isLast;
-  const _MilestoneCardDesktop({
+  const _MilestoneDesktop({
     required this.index,
     required this.data,
     required this.isLast,
@@ -129,10 +211,11 @@ class _MilestoneCardDesktop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(right: isLast ? 0 : 18),
+      padding: EdgeInsets.only(right: isLast ? 0 : 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Node on the connecting roadmap line.
           Row(
             children: [
               CircleAvatar(
@@ -149,9 +232,12 @@ class _MilestoneCardDesktop extends StatelessWidget {
               if (!isLast)
                 Expanded(
                   child: Container(
-                    height: 2,
+                    height: 3,
                     margin: const EdgeInsets.symmetric(horizontal: 8),
-                    color: AppColors.divider,
+                    decoration: BoxDecoration(
+                      color: AppColors.accent.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
             ],
@@ -175,19 +261,31 @@ class _MilestoneCardDesktop extends StatelessWidget {
               fontSize: 18,
             ),
           ),
-          const SizedBox(height: 12),
-          ...data.$3.map((p) => BulletLine(text: p)),
+          const SizedBox(height: 16),
+          _LabeledList(
+            label: 'Key Objectives',
+            icon: Icons.flag_outlined,
+            points: data.$3,
+          ),
+          const SizedBox(height: 20),
+          Container(height: 1, color: AppColors.divider),
+          const SizedBox(height: 20),
+          _LabeledList(
+            label: 'Expected Outcomes',
+            icon: Icons.check_circle_outline,
+            points: data.$4,
+          ),
         ],
       ),
     );
   }
 }
 
-class _MilestoneCardMobile extends StatelessWidget {
+class _MilestoneMobile extends StatelessWidget {
   final int index;
-  final (String, String, List<String>) data;
+  final (String, String, List<String>, List<String>) data;
   final bool isLast;
-  const _MilestoneCardMobile({
+  const _MilestoneMobile({
     required this.index,
     required this.data,
     required this.isLast,
@@ -196,11 +294,13 @@ class _MilestoneCardMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 28),
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 32),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Vertical connecting line down the left, matching the
+            // horizontal one on desktop.
             Column(
               children: [
                 CircleAvatar(
@@ -217,14 +317,17 @@ class _MilestoneCardMobile extends StatelessWidget {
                 if (!isLast)
                   Expanded(
                     child: Container(
-                      width: 2,
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      color: AppColors.divider,
+                      width: 3,
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withOpacity(0.35),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
                     ),
                   ),
               ],
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 18),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -249,8 +352,20 @@ class _MilestoneCardMobile extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    ...data.$3.map((p) => BulletLine(text: p)),
+                    const SizedBox(height: 14),
+                    _LabeledList(
+                      label: 'Key Objectives',
+                      icon: Icons.flag_outlined,
+                      points: data.$3,
+                    ),
+                    const SizedBox(height: 16),
+                    Container(height: 1, color: AppColors.divider),
+                    const SizedBox(height: 16),
+                    _LabeledList(
+                      label: 'Expected Outcomes',
+                      icon: Icons.check_circle_outline,
+                      points: data.$4,
+                    ),
                   ],
                 ),
               ),

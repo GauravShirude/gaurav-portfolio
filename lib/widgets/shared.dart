@@ -24,15 +24,17 @@ class SectionWrapper extends StatelessWidget {
       key: sectionKey,
       width: double.infinity,
       color: background,
-      padding: extraPadding ??
+      padding:
+          extraPadding ??
           EdgeInsets.symmetric(
             horizontal: Responsive.hPadding(context),
             vertical: Responsive.isMobile(context) ? 56 : 90,
           ),
       child: Center(
         child: ConstrainedBox(
-          constraints:
-              BoxConstraints(maxWidth: Responsive.maxContentWidth(context)),
+          constraints: BoxConstraints(
+            maxWidth: Responsive.maxContentWidth(context),
+          ),
           child: child,
         ),
       ),
@@ -58,8 +60,9 @@ class SectionHeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
     return Column(
-      crossAxisAlignment:
-          centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: centered
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
         Text(
           eyebrow.toUpperCase(),
@@ -166,9 +169,26 @@ class StatCard extends StatelessWidget {
       width: 170,
       padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.divider),
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.surface.withOpacity(.95),
+            AppColors.surface.withOpacity(.82),
+          ],
+        ),
+        border: Border.all(
+          color: AppColors.accent.withOpacity(.18),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.12),
+            blurRadius: 30,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -218,9 +238,26 @@ class InfoCard extends StatelessWidget {
       width: width,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.surface.withOpacity(.95),
+            AppColors.surface.withOpacity(.82),
+          ],
+        ),
+        border: Border.all(
+          color: AppColors.accent.withOpacity(.18),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.12),
+            blurRadius: 30,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
