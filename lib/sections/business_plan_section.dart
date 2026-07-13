@@ -28,7 +28,7 @@ class BusinessPlanSection extends StatelessWidget {
         children: [
           const SectionHeading(
             eyebrow: 'Business Plan',
-            title: '30 / 60 / 90-Day\nRoadmap to Impact',
+            title: 'Roadmap to Impact',
           ),
           const SizedBox(height: 40),
           _Timeline(isMobile: isMobile),
@@ -86,11 +86,13 @@ class _Timeline extends StatelessWidget {
         children: _milestones
             .asMap()
             .entries
-            .map((e) => _MilestoneCardMobile(
-                  index: e.key,
-                  data: e.value,
-                  isLast: e.key == _milestones.length - 1,
-                ))
+            .map(
+              (e) => _MilestoneCardMobile(
+                index: e.key,
+                data: e.value,
+                isLast: e.key == _milestones.length - 1,
+              ),
+            )
             .toList(),
       );
     }
@@ -100,13 +102,15 @@ class _Timeline extends StatelessWidget {
       children: _milestones
           .asMap()
           .entries
-          .map((e) => Expanded(
-                child: _MilestoneCardDesktop(
-                  index: e.key,
-                  data: e.value,
-                  isLast: e.key == _milestones.length - 1,
-                ),
-              ))
+          .map(
+            (e) => Expanded(
+              child: _MilestoneCardDesktop(
+                index: e.key,
+                data: e.value,
+                isLast: e.key == _milestones.length - 1,
+              ),
+            ),
+          )
           .toList(),
     );
   }
@@ -116,8 +120,11 @@ class _MilestoneCardDesktop extends StatelessWidget {
   final int index;
   final (String, String, List<String>) data;
   final bool isLast;
-  const _MilestoneCardDesktop(
-      {required this.index, required this.data, required this.isLast});
+  const _MilestoneCardDesktop({
+    required this.index,
+    required this.data,
+    required this.isLast,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +141,9 @@ class _MilestoneCardDesktop extends StatelessWidget {
                 child: Text(
                   '${index + 1}',
                   style: const TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold),
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               if (!isLast)
@@ -178,8 +187,11 @@ class _MilestoneCardMobile extends StatelessWidget {
   final int index;
   final (String, String, List<String>) data;
   final bool isLast;
-  const _MilestoneCardMobile(
-      {required this.index, required this.data, required this.isLast});
+  const _MilestoneCardMobile({
+    required this.index,
+    required this.data,
+    required this.isLast,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +209,9 @@ class _MilestoneCardMobile extends StatelessWidget {
                   child: Text(
                     '${index + 1}',
                     style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold),
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 if (!isLast)

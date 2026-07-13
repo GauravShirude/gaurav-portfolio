@@ -21,7 +21,9 @@ class HomeSection extends StatelessWidget {
     return SizedBox(
       key: sectionKey,
       width: double.infinity,
-      height: MediaQuery.of(context).size.height,
+      height: isMobile
+          ? MediaQuery.of(context).size.height * 1.1
+          : MediaQuery.of(context).size.height,
       child: Stack(
         children: [
           /// BACKGROUND IMAGE
@@ -221,7 +223,7 @@ class HomeSection extends StatelessWidget {
                       ),
                     ],
                     image: const DecorationImage(
-                      image: AssetImage("assets/images/profile.png"),
+                      image: AssetImage("assets/images/profile.jpeg"),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -238,14 +240,15 @@ class HomeSection extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        SizedBox(height: 40),
         Container(
-          width: 180,
-          height: 180,
+          width: 200,
+          height: 200,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.accent, width: 4),
             image: const DecorationImage(
-              image: AssetImage("assets/images/profile.png"),
+              image: AssetImage("assets/images/profile.jpeg"),
               fit: BoxFit.cover,
             ),
           ),

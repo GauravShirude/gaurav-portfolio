@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
 import '../widgets/nav_bar.dart';
@@ -26,10 +27,40 @@ class FooterSection extends StatelessWidget {
             alignment: WrapAlignment.center,
             spacing: 24,
             runSpacing: 10,
-            children: const [
-              Icon(Icons.email_outlined, color: Colors.white70, size: 18),
-              Icon(Icons.phone_outlined, color: Colors.white70, size: 18),
-              Icon(Icons.link, color: Colors.white70, size: 18),
+            children: [
+              IconButton(
+                onPressed: () async {
+                  final uri = Uri.parse(
+                    "mailto:gauravshirude2151990@gmail.com",
+                  );
+                  if (await canLaunchUrl(uri)) launchUrl(uri);
+                },
+                icon: Icon(
+                  Icons.email_outlined,
+                  color: Colors.white70,
+                  size: 18,
+                ),
+              ),
+              IconButton(
+                onPressed: () async {
+                  final uri = Uri.parse("tel:+919665520618");
+                  if (await canLaunchUrl(uri)) launchUrl(uri);
+                },
+                icon: Icon(
+                  Icons.phone_outlined,
+                  color: Colors.white70,
+                  size: 18,
+                ),
+              ),
+              IconButton(
+                onPressed: () async {
+                  final uri = Uri.parse(
+                    "https://www.linkedin.com/in/gaurav-shirude-71a54845/",
+                  );
+                  if (await canLaunchUrl(uri)) launchUrl(uri);
+                },
+                icon: Icon(Icons.link, color: Colors.white70, size: 18),
+              ),
             ],
           ),
           const SizedBox(height: 20),

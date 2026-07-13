@@ -1,3 +1,4 @@
+import 'dart:html' as html;
 import 'package:flutter/material.dart';
 import 'theme/app_colors.dart';
 import 'widgets/nav_bar.dart';
@@ -91,9 +92,14 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               children: [
                 HomeSection(
                   sectionKey: _homeKey,
-                  onResumeTap: () {
-                    // Hook up resume download / external link here, e.g. via
-                    // url_launcher: launchUrl(Uri.parse('https://.../resume.pdf'))
+                  onResumeTap: () async {
+                    final anchor =
+                        html.AnchorElement(
+                            href: 'assets/pdf/Gaurav Shirude CV - May 26.pdf',
+                          )
+                          ..target = '_blank'
+                          ..download = 'Gaurav Shirude CV - May 26.pdf'
+                          ..click();
                   },
                   onAboutTap: () => _scrollToSection(_aboutKey),
                 ),
