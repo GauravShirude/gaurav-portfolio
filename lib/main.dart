@@ -93,12 +93,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 HomeSection(
                   sectionKey: _homeKey,
                   onResumeTap: () async {
-                    final anchor =
-                        html.AnchorElement(
-                            href: 'assets/pdf/Gaurav_Shirude_CV.pdf',
-                          )
-                          ..download = 'Gaurav_Shirude_CV.pdf'
-                          ..click();
+                    html.AnchorElement(href: 'Gaurav_Shirude_CV.pdf')
+                      ..download = 'Gaurav_Shirude_CV.pdf'
+                      ..click();
                   },
                   onAboutTap: () => _scrollToSection(_aboutKey),
                 ),

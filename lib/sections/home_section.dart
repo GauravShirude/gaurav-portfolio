@@ -111,7 +111,7 @@ class HomeSection extends StatelessWidget {
                 ),
               ),
               const Text(
-                "My Name is",
+                "I am",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 60,
