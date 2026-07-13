@@ -21,7 +21,14 @@ class FooterSection extends StatelessWidget {
       ),
       child: Column(
         children: [
-          InitialsLogo(fullName: fullName, fontSize: isMobile ? 15 : 18),
+          Text(
+            fullName,
+            style: TextStyle(
+              fontSize: isMobile ? 15 : 19,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.1,
+            ),
+          ),
           const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,

@@ -8,42 +8,6 @@ class NavItem {
   const NavItem(this.label, this.sectionKey);
 }
 
-/// Renders "M UKKAMALA V ENKATA S AI P RAKASH" style logo: first letter of
-/// each word in accent color, rest in white — matching the reference image.
-class InitialsLogo extends StatelessWidget {
-  final String fullName;
-  final double fontSize;
-  const InitialsLogo({super.key, required this.fullName, this.fontSize = 20});
-
-  @override
-  Widget build(BuildContext context) {
-    final words = fullName.split(' ');
-    final spans = <TextSpan>[];
-    for (final w in words) {
-      if (w.isEmpty) continue;
-      spans.add(TextSpan(
-        text: w.substring(0, 1),
-        style: const TextStyle(color: AppColors.accent),
-      ));
-      spans.add(TextSpan(
-        text: '${w.substring(1)} ',
-        style: const TextStyle(color: Colors.white),
-      ));
-    }
-    return RichText(
-      text: TextSpan(
-        style: TextStyle(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.1,
-        ),
-        children: spans,
-      ),
-      overflow: TextOverflow.visible,
-    );
-  }
-}
-
 class NavBar extends StatelessWidget {
   final List<NavItem> items;
   final void Function(GlobalKey key) onNavTap;
@@ -58,7 +22,8 @@ class NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = Responsive.isMobile(context) || Responsive.isTablet(context);
+    final isMobile =
+        Responsive.isMobile(context) || Responsive.isTablet(context);
 
     return Container(
       color: AppColors.darkSurface.withOpacity(0.55),
@@ -70,18 +35,24 @@ class NavBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Flexible(
-            child: InitialsLogo(
-              fullName: fullName,
-              fontSize: isMobile ? 15 : 19,
+            child: Text(
+              fullName,
+              style: TextStyle(
+                fontSize: isMobile ? 15 : 19,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.1,
+              ),
             ),
           ),
           if (!isMobile)
             Row(
               children: items
-                  .map((item) => _NavButton(
-                        label: item.label,
-                        onTap: () => onNavTap(item.sectionKey),
-                      ))
+                  .map(
+                    (item) => _NavButton(
+                      label: item.label,
+                      onTap: () => onNavTap(item.sectionKey),
+                    ),
+                  )
                   .toList(),
             )
           else
