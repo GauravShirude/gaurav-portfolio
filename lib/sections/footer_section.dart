@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
-import '../widgets/nav_bar.dart';
 
 class FooterSection extends StatelessWidget {
   final String fullName;

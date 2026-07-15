@@ -110,7 +110,8 @@ class _Timeline extends StatelessWidget {
         'Connect with internal leadership and build relationships with internal teams.',
         'Assess delivery maturity, governance, utilization, and capability gaps.',
         'Identify high-potential growth accounts and immediate opportunities.',
-        'Identify quick-win AI accelerators and reusable assets.',
+
+        'Understand existing accelerators and knowledge repository.',
       ],
       [
         'Clear regional strategy and operating model.',
@@ -128,7 +129,7 @@ class _Timeline extends StatelessWidget {
         'Build and strengthen the West Zone team through mentoring, capability development and hiring.',
         'Develop the Accelerated Delivery Framework / Tool to standardize implementations.',
         'Increase collaboration across service lines to drive integrated solutions and cross-selling.',
-        'Understand existing accelerators and knowledge repository.',
+        'Identify and build quick-win AI accelerators and reusable assets.',
       ],
       [
         'Increased revenue pipeline and client wins.',
